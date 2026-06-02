@@ -1,0 +1,84 @@
+---
+const team = [
+  {
+    name: 'Sri Wulandari',
+    photo: '/images/team-1.jpg',
+    experience: '7 Tahun',
+    cert: 'Pelatihan Pendampingan Stroke, First Aid',
+    color: '#2C7BE5',
+  },
+  {
+    name: 'Bambang Santoso',
+    photo: '/images/team-2.jpg',
+    experience: '5 Tahun',
+    cert: 'Perawatan Lansia, PPGD Awam',
+    color: '#34C9A0',
+  },
+  {
+    name: 'Dewi Kurniasih',
+    photo: '/images/team-3.jpg',
+    experience: '4 Tahun',
+    cert: 'Fisioterapi Mandiri, Perawatan Pasca Stroke',
+    color: '#F5873A',
+  },
+  {
+    name: 'Agus Prasetyo',
+    photo: '/images/team-4.jpg',
+    experience: '6 Tahun',
+    cert: 'Pelatihan Pendampingan Pasien, BLS',
+    color: '#8B5CF6',
+  },
+];
+---
+
+<section id="pendamping" class="py-20" style="background: #F7F8FA;" aria-labelledby="pendamping-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <div class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3" style="background: #EBF4FF; color: #2C7BE5; font-family: 'Nunito', sans-serif;">Tim Kami</div>
+      <h2 id="pendamping-heading" class="text-3xl sm:text-4xl font-extrabold mb-4" style="font-family: 'Nunito', sans-serif; color: #1A1A2E;">
+        Pendamping Terverifikasi Kami
+      </h2>
+      <p class="text-lg max-w-2xl mx-auto" style="color: #6B7280;">
+        Setiap pendamping telah melalui seleksi ketat, pelatihan khusus, dan verifikasi identitas.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+      {team.map(member => (
+        <article class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+          <!-- Photo -->
+          <div class="relative aspect-square overflow-hidden">
+            <img
+              src={member.photo}
+              alt={`Foto pendamping ${member.name}`}
+              class="w-full h-full object-cover object-top"
+              loading="lazy"
+              width="300"
+              height="300"
+            />
+            <!-- Badge overlay -->
+            <div class="absolute bottom-2 left-2 right-2">
+              <div class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold" style="background: #34C9A0; color: white;">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Terverifikasi
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 text-center">
+            <h3 class="font-bold text-sm mb-1" style="font-family: 'Nunito', sans-serif; color: #1A1A2E;">{member.name}</h3>
+            <p class="text-xs font-semibold mb-1.5" style={`color: ${member.color};`}>
+              {member.experience} pengalaman
+            </p>
+            <p class="text-xs leading-relaxed" style="color: #6B7280;">{member.cert}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="text-center text-sm mt-8" style="color: #6B7280;">
+      Daftar lengkap pendamping tersedia saat konsultasi. &nbsp;
+      <a href="https://wa.me/6281200000000" target="_blank" rel="noopener noreferrer" class="font-bold hover:underline" style="color: #2C7BE5;">Hubungi kami →</a>
+    </p>
+  </div>
+</section>

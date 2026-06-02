@@ -1,0 +1,137 @@
+---
+const WA_NUMBER = '6281200000000';
+
+const plans = [
+  {
+    name: 'Per Shift',
+    duration: '8 Jam',
+    price: 'Hubungi Kami',
+    priceNote: 'Fleksibel sesuai kebutuhan',
+    popular: false,
+    color: '#2C7BE5',
+    bg: 'white',
+    border: '#E5E7EB',
+    suitable: 'Cocok untuk pengawasan singkat atau coba layanan',
+    waMsg: encodeURIComponent('Halo, saya ingin tanya harga paket per shift (8 jam).'),
+    features: [
+      'Satu pendamping selama 8 jam penuh',
+      'Cocok untuk shift pagi atau malam',
+      'Laporan singkat ke keluarga',
+      'Bisa untuk RS maupun di rumah',
+    ],
+  },
+  {
+    name: 'Per Hari',
+    duration: '24 Jam',
+    price: 'Hubungi Kami',
+    priceNote: 'Paling banyak dipilih',
+    popular: true,
+    color: 'white',
+    bg: '#2C7BE5',
+    border: '#2C7BE5',
+    suitable: 'Cocok untuk pemantauan penuh tanpa jeda',
+    waMsg: encodeURIComponent('Halo, saya ingin tanya harga paket per hari (24 jam).'),
+    features: [
+      'Pendampingan penuh 24 jam (pergantian shift)',
+      'Pemantauan kondisi terus-menerus',
+      'Laporan harian ke keluarga',
+      'Koordinasi dengan tenaga medis RS',
+    ],
+  },
+  {
+    name: 'Per Minggu',
+    duration: '7 Hari',
+    price: 'Hubungi Kami',
+    priceNote: 'Hemat untuk perawatan lanjutan',
+    popular: false,
+    color: '#2C7BE5',
+    bg: 'white',
+    border: '#E5E7EB',
+    suitable: 'Cocok untuk masa pemulihan panjang',
+    waMsg: encodeURIComponent('Halo, saya ingin tanya harga paket per minggu (7 hari).'),
+    features: [
+      'Pendampingan selama 7 hari berturut-turut',
+      'Pendamping yang sama (konsistensi perawatan)',
+      'Laporan mingguan lengkap ke keluarga',
+      'Harga lebih hemat dibanding harian',
+    ],
+  },
+];
+---
+
+<section id="harga" class="py-20 bg-white" aria-labelledby="harga-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3" style="background: #EBF4FF; color: #2C7BE5;">Paket & Harga</div>
+      <h2 id="harga-heading" class="text-3xl sm:text-4xl font-bold mb-4" style="font-family: 'Nunito', sans-serif; color: #1A1A2E;">
+        Pilih Paket Sesuai Kebutuhan
+      </h2>
+      <p class="text-lg max-w-2xl mx-auto" style="color: #6B7280;">
+        Harga transparan dan dapat disesuaikan. Hubungi kami untuk konsultasi gratis.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {plans.map(plan => (
+        <article
+          class="relative rounded-3xl p-7 border-2 flex flex-col transition-transform hover:-translate-y-1"
+          style={`background: ${plan.bg}; border-color: ${plan.border};`}
+        >
+          {plan.popular && (
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+              <span class="px-4 py-1.5 rounded-full text-xs font-bold text-white whitespace-nowrap" style="background: #F5873A;">
+                ⭐ Paling Populer
+              </span>
+            </div>
+          )}
+
+          <div class="mb-5">
+            <h3 class="text-xl font-bold mb-1" style={`font-family: 'Nunito', sans-serif; color: ${plan.popular ? 'white' : '#1A1A2E'};`}>
+              {plan.name}
+            </h3>
+            <p class="text-sm" style={`color: ${plan.popular ? 'rgba(255,255,255,0.7)' : '#6B7280'};`}>{plan.duration}</p>
+          </div>
+
+          <div class="mb-2">
+            <div class="text-2xl font-bold" style={`font-family: 'Nunito', sans-serif; color: ${plan.popular ? 'white' : '#2C7BE5'};`}>
+              {plan.price}
+            </div>
+            <p class="text-xs mt-1" style={`color: ${plan.popular ? 'rgba(255,255,255,0.7)' : '#6B7280'};`}>{plan.priceNote}</p>
+          </div>
+
+          <div class="my-4 border-t" style={`border-color: ${plan.popular ? 'rgba(255,255,255,0.2)' : '#E5E7EB'};`}></div>
+
+          <p class="text-xs font-medium mb-4" style={`color: ${plan.popular ? 'rgba(255,255,255,0.8)' : '#6B7280'};`}>{plan.suitable}</p>
+
+          <ul class="space-y-2.5 mb-7 flex-1" role="list">
+            {plan.features.map(f => (
+              <li class="flex items-start gap-2.5">
+                <span class="flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center mt-0.5" style={`background: ${plan.popular ? 'rgba(255,255,255,0.25)' : '#EBF4FF'};`}>
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke={plan.popular ? 'white' : '#2C7BE5'} stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="text-sm" style={`color: ${plan.popular ? 'rgba(255,255,255,0.85)' : '#4B5563'};`}>{f}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={`https://wa.me/${WA_NUMBER}?text=${plan.waMsg}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block text-center px-5 py-3 rounded-xl text-sm font-semibold transition-all hover:opacity-90 active:scale-95"
+            style={plan.popular
+              ? 'background: white; color: #2C7BE5;'
+              : 'background: #2C7BE5; color: white;'}
+          >
+            Pesan Sekarang
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <p class="text-center text-sm mt-8" style="color: #6B7280;">
+      Harga dapat disesuaikan berdasarkan lokasi, tingkat kebutuhan, dan durasi. <br class="hidden sm:block" />
+      <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline" style="color: #2C7BE5;">Konsultasikan kebutuhan Anda →</a>
+    </p>
+  </div>
+</section>

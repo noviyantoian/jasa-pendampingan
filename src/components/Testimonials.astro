@@ -1,0 +1,71 @@
+---
+const testimonials = [
+  {
+    quote: 'Pendampingnya sangat sabar dan profesional. Ibu saya yang sedang pemulihan stroke merasa sangat terbantu dan nyaman. Terima kasih StrokeCare!',
+    name: 'Budi S.',
+    relation: 'Putra pasien, RS Cipto Mangunkusumo',
+    rating: 5,
+    color: '#2C7BE5',
+  },
+  {
+    quote: 'Awalnya khawatir, tapi tim StrokeCare sangat responsif dan membantu. Pendamping yang dikirim benar-benar mengerti kebutuhan ayah kami.',
+    name: 'Ratna K.',
+    relation: 'Putri pasien, perawatan di rumah - Jakarta Selatan',
+    rating: 5,
+    color: '#34C9A0',
+  },
+  {
+    quote: 'Laporan harian via WhatsApp sangat membantu kami yang tidak bisa selalu ada di RS. Komunikasi lancar, pendamping juga ramah dan terlatih.',
+    name: 'Eko P.',
+    relation: 'Suami pasien, RS Fatmawati',
+    rating: 5,
+    color: '#F5873A',
+  },
+];
+---
+
+<section id="testimoni" class="py-20" style="background: #F7F8FA;" aria-labelledby="testimoni-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3" style="background: #EBF4FF; color: #2C7BE5;">Testimoni</div>
+      <h2 id="testimoni-heading" class="text-3xl sm:text-4xl font-bold mb-4" style="font-family: 'Nunito', sans-serif; color: #1A1A2E;">
+        Kata Mereka tentang Kami
+      </h2>
+      <p class="text-lg max-w-xl mx-auto" style="color: #6B7280;">
+        Kepercayaan keluarga pasien adalah motivasi terbesar kami.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {testimonials.map(t => (
+        <blockquote class="bg-white rounded-3xl p-7 border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+          <!-- Stars -->
+          <div class="flex gap-1 mb-4" aria-label={`Rating ${t.rating} dari 5`}>
+            {Array.from({ length: t.rating }).map(() => (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#F5873A" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            ))}
+          </div>
+
+          <!-- Quote mark -->
+          <div class="text-5xl leading-none font-serif mb-2" style={`color: ${t.color}; opacity: 0.3;`} aria-hidden="true">&ldquo;</div>
+
+          <p class="text-sm leading-relaxed flex-1 mb-5" style="color: #4B5563;">{t.quote}</p>
+
+          <footer>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white flex-shrink-0" style={`background: ${t.color};`}>
+                {t.name.charAt(0)}
+              </div>
+              <div>
+                <div class="text-sm font-semibold" style="color: #1A1A2E;">{t.name}</div>
+                <div class="text-xs" style="color: #6B7280;">{t.relation}</div>
+              </div>
+            </div>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>

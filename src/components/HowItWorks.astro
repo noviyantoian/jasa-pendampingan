@@ -1,0 +1,73 @@
+---
+const steps = [
+  {
+    number: '01',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.67 3.47 2 2 0 0 1 3.63 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+    title: 'Hubungi Kami',
+    desc: 'Konsultasi gratis via WhatsApp. Ceritakan kondisi pasien, lokasi, dan jadwal yang dibutuhkan.',
+    color: '#2C7BE5',
+    bg: '#EBF4FF',
+  },
+  {
+    number: '02',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    title: 'Kami Carikan Pendamping',
+    desc: 'Tim kami mencarikan pendamping terbaik yang sesuai kebutuhan, jadwal, dan lokasi Anda.',
+    color: '#F5873A',
+    bg: '#FFF7ED',
+  },
+  {
+    number: '03',
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
+    title: 'Pendamping Hadir',
+    desc: 'Pendamping tiba tepat waktu, siap bertugas dengan profesional dan penuh perhatian.',
+    color: '#34C9A0',
+    bg: '#F0FDF9',
+  },
+];
+---
+
+<section id="cara-kerja" class="py-20" style="background: #F7F8FA;" aria-labelledby="cara-kerja-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3" style="background: #EBF4FF; color: #2C7BE5;">Cara Kerja</div>
+      <h2 id="cara-kerja-heading" class="text-3xl sm:text-4xl font-bold mb-4" style="font-family: 'Nunito', sans-serif; color: #1A1A2E;">
+        3 Langkah Mudah Mendapatkan Pendamping
+      </h2>
+      <p class="text-lg max-w-xl mx-auto" style="color: #6B7280;">
+        Proses cepat dan mudah. Pendamping dapat hadir dalam hitungan jam.
+      </p>
+    </div>
+
+    <div class="relative">
+      <!-- Connector line desktop -->
+      <div class="hidden lg:block absolute top-16 left-1/2 -translate-x-1/2 w-full max-w-3xl h-0.5" style="background: linear-gradient(90deg, #2C7BE5, #F5873A, #34C9A0);" aria-hidden="true"></div>
+
+      <div class="grid md:grid-cols-3 gap-8 relative">
+        {steps.map((step, i) => (
+          <div class="text-center relative">
+            <div class="flex justify-center mb-6">
+              <div class="relative">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-md relative z-10" style={`background: ${step.color}; color: white;`}>
+                  <Fragment set:html={step.icon} />
+                </div>
+                <div class="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white" style={`background: ${step.color};`}>
+                  {i + 1}
+                </div>
+              </div>
+            </div>
+            <div class="rounded-2xl p-6" style={`background: ${step.bg};`}>
+              <h3 class="text-lg font-bold mb-2" style={`font-family: 'Nunito', sans-serif; color: ${step.color};`}>{step.title}</h3>
+              <p class="text-sm leading-relaxed" style="color: #6B7280;">{step.desc}</p>
+            </div>
+            {i < steps.length - 1 && (
+              <div class="md:hidden flex justify-center my-4" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

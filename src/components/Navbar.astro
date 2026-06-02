@@ -1,0 +1,105 @@
+---
+const WA_NUMBER = '6281200000000';
+const WA_MESSAGE = encodeURIComponent('Halo, saya ingin konsultasi tentang layanan pendampingan pasien stroke.');
+const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${WA_MESSAGE}`;
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2" aria-label="StrokeCare Pendamping">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: #2C7BE5;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+        <span class="font-bold text-lg" style="font-family: 'Nunito', sans-serif; color: #2C7BE5;">StrokeCare</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <ul class="hidden md:flex items-center gap-8 list-none m-0 p-0">
+        <li><a href="#layanan" class="text-sm font-medium text-gray-600 hover:text-[#2C7BE5] transition-colors">Layanan</a></li>
+        <li><a href="#harga" class="text-sm font-medium text-gray-600 hover:text-[#2C7BE5] transition-colors">Harga</a></li>
+        <li><a href="#pendamping" class="text-sm font-medium text-gray-600 hover:text-[#2C7BE5] transition-colors">Pendamping</a></li>
+        <li><a href="#kontak" class="text-sm font-medium text-gray-600 hover:text-[#2C7BE5] transition-colors">Kontak</a></li>
+      </ul>
+
+      <!-- CTA + Hamburger -->
+      <div class="flex items-center gap-3">
+        <a
+          href={WA_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-90 active:scale-95"
+          style="background: #25D366;"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.535 5.858L.057 23.516a.75.75 0 0 0 .916.916l5.658-1.478A11.938 11.938 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.713 9.713 0 0 1-4.94-1.352l-.354-.21-3.658.955.975-3.569-.23-.368A9.716 9.716 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+          </svg>
+          Hubungi WA
+        </a>
+
+        <!-- Hamburger -->
+        <button
+          id="hamburger"
+          class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg id="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <svg id="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden pb-4" role="region" aria-label="Mobile navigation">
+      <ul class="flex flex-col gap-1 list-none m-0 p-0">
+        <li><a href="#layanan" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Layanan</a></li>
+        <li><a href="#harga" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Harga</a></li>
+        <li><a href="#pendamping" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Pendamping</a></li>
+        <li><a href="#kontak" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Kontak</a></li>
+        <li class="pt-2">
+          <a
+            href={WA_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white"
+            style="background: #25D366;"
+          >
+            Konsultasi via WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const hamburger = document.getElementById('hamburger')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const iconOpen = document.getElementById('icon-open')!;
+  const iconClose = document.getElementById('icon-close')!;
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+
+  function toggleMenu(open?: boolean) {
+    const isOpen = open ?? menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', !isOpen);
+    iconOpen.classList.toggle('hidden', isOpen);
+    iconClose.classList.toggle('hidden', !isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  hamburger.addEventListener('click', () => toggleMenu());
+  mobileLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+</script>

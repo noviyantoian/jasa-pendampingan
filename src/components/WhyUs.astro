@@ -1,0 +1,58 @@
+---
+const reasons = [
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+    title: 'Terlatih & Tersertifikasi',
+    desc: 'Setiap pendamping telah mengikuti pelatihan khusus pendampingan pasien stroke dan memiliki sertifikat yang valid.',
+    color: '#2C7BE5',
+    bg: '#EBF4FF',
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+    title: 'Siap 24 Jam, 7 Hari',
+    desc: 'Layanan tersedia tanpa libur. Hubungi kapan saja — kami siap merespons dalam waktu singkat.',
+    color: '#F5873A',
+    bg: '#FFF7ED',
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>`,
+    title: 'Laporan Kondisi Berkala',
+    desc: 'Anda akan mendapat laporan rutin via WhatsApp tentang kondisi dan aktivitas pasien setiap harinya.',
+    color: '#34C9A0',
+    bg: '#F0FDF9',
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    title: 'Komunikasi Terbuka',
+    desc: 'Tim kami selalu terbuka untuk pertanyaan, masukan, dan perubahan kebutuhan kapan pun Anda memerlukan.',
+    color: '#8B5CF6',
+    bg: '#F5F3FF',
+  },
+];
+---
+
+<section id="kenapa-kami" class="py-20 bg-white" aria-labelledby="kenapa-kami-heading">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3" style="background: #EBF4FF; color: #2C7BE5;">Keunggulan Kami</div>
+      <h2 id="kenapa-kami-heading" class="text-3xl sm:text-4xl font-bold mb-4" style="font-family: 'Nunito', sans-serif; color: #1A1A2E;">
+        Mengapa Memilih StrokeCare?
+      </h2>
+      <p class="text-lg max-w-xl mx-auto" style="color: #6B7280;">
+        Kami berkomitmen memberikan layanan pendampingan terbaik dengan standar profesional tertinggi.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {reasons.map(reason => (
+        <div class="rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow text-center sm:text-left" style={`background: ${reason.bg};`}>
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 mx-auto sm:mx-0" style={`background: ${reason.color}; color: white;`}>
+            <Fragment set:html={reason.icon} />
+          </div>
+          <h3 class="font-bold mb-2" style={`font-family: 'Nunito', sans-serif; color: ${reason.color};`}>{reason.title}</h3>
+          <p class="text-sm leading-relaxed" style="color: #6B7280;">{reason.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
